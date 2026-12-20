@@ -158,6 +158,10 @@ generate_export_header(
 
 # Conditional addition of sources to library targets
 # ---------------------------------------------------------
+if(WIN32 AND BUILD_SHARED_LIBS AND EXIV2_ENABLE_FILESYSTEM_ACCESS)
+  target_sources(exiv2lib PRIVATE exiv2-ql.cpp)
+endif()
+
 if(EXIV2_ENABLE_WEBREADY)
   set(PUBLIC_HEADERS ${PUBLIC_HEADERS} ../include/exiv2/http.hpp)
   target_sources(exiv2lib PRIVATE http.cpp ../include/exiv2/http.hpp)

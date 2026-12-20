@@ -125,6 +125,14 @@ path.
 
 ## Build and Install Exiv2 with Visual Studio
 
+> **QuickLook for Windows x64**
+>
+> Run `build\build64.bat` with Visual Studio 2022 C++ tools, CMake and Conan 2.
+> The Release build statically links the runtime and third-party dependencies into
+> `build\x64\bin\exiv2.dll`. The DLL exports `GetExif`, `GetOrientation` and
+> `GetThumbnail` for QuickLook ImageViewer alongside the standard Exiv2 API.
+> Run `python tests\quicklook.py` with 64-bit Python to verify these exports.
+
 We recommend to use conan to download the Exiv2 external dependencies on Windows. On other platforms (macOS, Linux and others), traditionally the platform package managers have been used. However, conan can be used in any platform/architecture to bring the project dependencies. These are discussed at [Platform Notes](#PlatformNotes). The options to configure and compile the project using Visual Studio are similar to UNIX like systems.
 See [README-CONAN](README-CONAN.md) for more information about Conan.
 

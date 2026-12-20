@@ -10,6 +10,9 @@
 .idea/*
 cmake-*
 build*
+!/build/
+/build/*
+!/build/build64.bat
 asan_build*
 xcode_build*
 msvc_build*
