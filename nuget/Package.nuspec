@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>QuickLook.Exiv2</id>
+    <version>1.0.0</version>
+    <authors>Exiv2 authors and QL-Win contributors</authors>
+    <icon>app.png</icon>
+    <license type="expression">GPL-2.0-or-later</license>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/QL-Win/QuickLook.Exiv2</projectUrl>
+    <repository type="git" url="https://github.com/QL-Win/QuickLook.Exiv2" />
+    <description>Native Exiv2 for Windows x64 with QuickLook exports for EXIF metadata, orientation and embedded image previews.</description>
+    <tags>QuickLook Exiv2 EXIF metadata native win-x64</tags>
+  </metadata>
+  <files>
+    <file src="app.png" target="" />
+    <file src="README.md" target="" />
+    <file src="../COPYING" target="licenses/COPYING" />
+    <file src="../LICENSE.txt" target="" />
+    <file src="Exiv2.targets" target="build/QuickLook.Exiv2.targets" />
+    <file src="../build/x64/bin/exiv2.dll" target="runtimes/win-x64/native" />
+  </files>
+</package>

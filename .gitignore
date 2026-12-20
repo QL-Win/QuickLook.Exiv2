@@ -32,3 +32,4 @@ CMakeUserPresets.json
 
 *cppcheck*
 subprojects/packagecache
+/nuget/*.nupkg

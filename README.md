@@ -132,6 +132,13 @@ path.
 > `build\x64\bin\exiv2.dll`. The DLL exports `GetExif`, `GetOrientation` and
 > `GetThumbnail` for QuickLook ImageViewer alongside the standard Exiv2 API.
 > Run `python tests\quicklook.py` with 64-bit Python to verify these exports.
+>
+> To package the built DLL, run `./nuget/nuget_pack.ps1` with the .NET 10 SDK or later.
+> The package version is set in `nuget/Package.nuspec`. Run `./nuget/nuget_test.ps1`
+> to restore the local package into isolated .NET Framework 4.6.2 and .NET 8
+> consumers and verify the DLL and EXIF orientation. The GitHub Actions workflow
+> uploads the package as an artifact. Publishing is a separate manual step using
+> `./nuget/nuget_push.ps1` with the `NUGET_API_KEY` environment variable.
 
 We recommend to use conan to download the Exiv2 external dependencies on Windows. On other platforms (macOS, Linux and others), traditionally the platform package managers have been used. However, conan can be used in any platform/architecture to bring the project dependencies. These are discussed at [Platform Notes](#PlatformNotes). The options to configure and compile the project using Visual Studio are similar to UNIX like systems.
 See [README-CONAN](README-CONAN.md) for more information about Conan.
