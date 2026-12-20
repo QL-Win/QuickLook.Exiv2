@@ -1,8 +1,23 @@
-param([string]$ApiKey = $env:NUGET_API_KEY)
+﻿param(
+    [string]$ApiKey
+)
 
-$ErrorActionPreference = 'Stop'
-if (-not $ApiKey) { throw 'Set NUGET_API_KEY or supply -ApiKey.' }
-$metadata = ([xml](Get-Content "$PSScriptRoot\Package.nuspec" -Raw)).package.metadata
-$package = Join-Path $PSScriptRoot "$($metadata.id).$($metadata.version).nupkg"
-dotnet nuget push $package --api-key $ApiKey --source https://api.nuget.org/v3/index.json
-if ($LASTEXITCODE) { throw 'NuGet push failed.' }
+Set-Location $PSScriptRoot
+
+if (-not $ApiKey) {
+    $ApiKey = Read-Host "Enter NuGet API Key"
+}
+
+Write-Host @"
+███╗   ██╗██╗   ██╗ ██████╗ ███████╗████████╗
+████╗  ██║██║   ██║██╔════╝ ██╔════╝╚══██╔══╝
+██╔██╗ ██║██║   ██║██║  ███╗█████╗     ██║   
+██║╚██╗██║██║   ██║██║   ██║██╔══╝     ██║   
+██║ ╚████║╚██████╔╝╚██████╔╝███████╗   ██║   
+╚═╝  ╚═══╝ ╚═════╝  ╚═════╝ ╚══════╝   ╚═╝   
+"@
+
+dotnet nuget push *.nupkg --api-key $ApiKey --source https://api.nuget.org/v3/index.json
+
+Write-Host "`nPress any key to exit..."
+[void][System.Console]::ReadKey($true)
