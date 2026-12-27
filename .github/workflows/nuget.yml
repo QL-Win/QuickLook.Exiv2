@@ -35,7 +35,7 @@ jobs:
         run: .\nuget\nuget_pack.ps1
       - name: Test package consumers
         run: .\nuget\nuget_test.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: QuickLook.Exiv2
           path: nuget/*.nupkg
